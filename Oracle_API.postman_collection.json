@@ -1,0 +1,635 @@
+{
+	"info": {
+		"_postman_id": "oracle-api-collection",
+		"name": "Oracle Price Feed API",
+		"description": "Complete API collection for testing the Oracle Price Feed System with multi-source price aggregation, manipulation detection, and WebSocket streaming.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health & Status",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/health",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"health"
+							]
+						},
+						"description": "Check if the service is running and healthy"
+					},
+					"response": []
+				},
+				{
+					"name": "Service Metrics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/metrics",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"metrics"
+							]
+						},
+						"description": "Get service metrics including uptime, request counts, and performance stats"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for checking service health and metrics"
+		},
+		{
+			"name": "Price Feeds",
+			"item": [
+				{
+					"name": "Get Latest Price",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/price/BTC-USD",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"price",
+								"BTC-USD"
+							]
+						},
+						"description": "Get the latest aggregated price for a trading pair with confidence score and source breakdown"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8080/api/v1/price/BTC-USD",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"v1",
+										"price",
+										"BTC-USD"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"body": "{\n  \"symbol\": \"BTC-USD\",\n  \"price\": 50000.125,\n  \"confidence\": 99.5,\n  \"timestamp\": 1732838400000,\n  \"sources\": [\n    {\n      \"name\": \"pyth\",\n      \"price\": 50000.50,\n      \"weight\": 0.6\n    },\n    {\n      \"name\": \"switchboard\",\n      \"price\": 49999.75,\n      \"weight\": 0.4\n    }\n  ],\n  \"metadata\": {\n    \"median\": 50000.125,\n    \"deviation\": 0.0015,\n    \"manipulation_detected\": false\n  }\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Multiple Prices",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/prices?symbols=BTC-USD,ETH-USD,SOL-USD",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"prices"
+							],
+							"query": [
+								{
+									"key": "symbols",
+									"value": "BTC-USD,ETH-USD,SOL-USD"
+								}
+							]
+						},
+						"description": "Get latest prices for multiple trading pairs in a single request"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Historical Prices",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/price/BTC-USD/history?from=2024-11-28T00:00:00Z&to=2024-11-29T00:00:00Z&interval=1h",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"price",
+								"BTC-USD",
+								"history"
+							],
+							"query": [
+								{
+									"key": "from",
+									"value": "2024-11-28T00:00:00Z",
+									"description": "Start time (ISO 8601)"
+								},
+								{
+									"key": "to",
+									"value": "2024-11-29T00:00:00Z",
+									"description": "End time (ISO 8601)"
+								},
+								{
+									"key": "interval",
+									"value": "1h",
+									"description": "Time interval (1m, 5m, 15m, 1h, 4h, 1d)"
+								}
+							]
+						},
+						"description": "Get historical price data with configurable time range and interval"
+					},
+					"response": []
+				},
+				{
+					"name": "Get TWAP (Time-Weighted Average)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/price/BTC-USD/twap?period=1h",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"price",
+								"BTC-USD",
+								"twap"
+							],
+							"query": [
+								{
+									"key": "period",
+									"value": "1h",
+									"description": "Time period for TWAP calculation"
+								}
+							]
+						},
+						"description": "Get Time-Weighted Average Price for liquidation and funding rate calculations"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for retrieving price data"
+		},
+		{
+			"name": "Oracle Health",
+			"item": [
+				{
+					"name": "Get Oracle Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/oracles/status",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"oracles",
+								"status"
+							]
+						},
+						"description": "Get health status of all connected oracle sources (Pyth, Switchboard)"
+					},
+					"response": [
+						{
+							"name": "Oracle Status Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8080/api/v1/oracles/status",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"v1",
+										"oracles",
+										"status"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"body": "{\n  \"oracles\": [\n    {\n      \"name\": \"pyth\",\n      \"status\": \"healthy\",\n      \"latency_ms\": 45,\n      \"success_rate\": 99.8,\n      \"last_update\": 1732838400000\n    },\n    {\n      \"name\": \"switchboard\",\n      \"status\": \"healthy\",\n      \"latency_ms\": 52,\n      \"success_rate\": 99.5,\n      \"last_update\": 1732838398000\n    }\n  ],\n  \"overall_health\": \"healthy\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Oracle Metrics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/oracles/metrics?oracle=pyth",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"oracles",
+								"metrics"
+							],
+							"query": [
+								{
+									"key": "oracle",
+									"value": "pyth",
+									"description": "Specific oracle (pyth, switchboard) or omit for all"
+								}
+							]
+						},
+						"description": "Get detailed metrics for oracle sources including uptime, error rates, and response times"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for monitoring oracle source health"
+		},
+		{
+			"name": "Manipulation Detection",
+			"item": [
+				{
+					"name": "Get Manipulation Events",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/manipulation/events?symbol=BTC-USD&limit=10",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"manipulation",
+								"events"
+							],
+							"query": [
+								{
+									"key": "symbol",
+									"value": "BTC-USD",
+									"description": "Trading pair symbol"
+								},
+								{
+									"key": "limit",
+									"value": "10",
+									"description": "Number of events to return"
+								}
+							]
+						},
+						"description": "Get recent manipulation detection events (flash crashes, outliers, unusual deviations)"
+					},
+					"response": [
+						{
+							"name": "Manipulation Events Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8080/api/v1/manipulation/events?symbol=BTC-USD&limit=10",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"v1",
+										"manipulation",
+										"events"
+									],
+									"query": [
+										{
+											"key": "symbol",
+											"value": "BTC-USD"
+										},
+										{
+											"key": "limit",
+											"value": "10"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"body": "{\n  \"events\": [\n    {\n      \"id\": \"evt_abc123\",\n      \"symbol\": \"BTC-USD\",\n      \"type\": \"outlier\",\n      \"severity\": \"medium\",\n      \"detected_at\": 1732838350000,\n      \"details\": {\n        \"source\": \"switchboard\",\n        \"price\": 55000.0,\n        \"median\": 50000.0,\n        \"deviation_percent\": 10.0\n      }\n    }\n  ],\n  \"total\": 1\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Manipulation Statistics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/manipulation/stats?period=24h",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"manipulation",
+								"stats"
+							],
+							"query": [
+								{
+									"key": "period",
+									"value": "24h",
+									"description": "Time period (1h, 6h, 24h, 7d)"
+								}
+							]
+						},
+						"description": "Get aggregated statistics on manipulation detection events"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for price manipulation detection and monitoring"
+		},
+		{
+			"name": "Cache & Performance",
+			"item": [
+				{
+					"name": "Get Cache Statistics",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/v1/cache/stats",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"cache",
+								"stats"
+							]
+						},
+						"description": "Get cache hit rates, memory usage, and performance metrics"
+					},
+					"response": []
+				},
+				{
+					"name": "Clear Cache",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"symbol\": \"BTC-USD\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/cache/clear",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"cache",
+								"clear"
+							]
+						},
+						"description": "Clear cache for specific symbol or all symbols (admin endpoint)"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for cache management and performance monitoring"
+		},
+		{
+			"name": "WebSocket",
+			"item": [
+				{
+					"name": "WebSocket Price Stream",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Upgrade",
+								"value": "websocket"
+							},
+							{
+								"key": "Connection",
+								"value": "Upgrade"
+							}
+						],
+						"url": {
+							"raw": "ws://localhost:8080/ws/prices?symbols=BTC-USD,ETH-USD",
+							"protocol": "ws",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"ws",
+								"prices"
+							],
+							"query": [
+								{
+									"key": "symbols",
+									"value": "BTC-USD,ETH-USD",
+									"description": "Comma-separated list of symbols to subscribe"
+								}
+							]
+						},
+						"description": "WebSocket endpoint for real-time price updates. Connect and receive price updates as they occur.\n\nMessage format:\n```json\n{\n  \"type\": \"price_update\",\n  \"data\": {\n    \"symbol\": \"BTC-USD\",\n    \"price\": 50000.125,\n    \"confidence\": 99.5,\n    \"timestamp\": 1732838400000\n  }\n}\n```\n\nSubscribe to symbols:\n```json\n{\n  \"action\": \"subscribe\",\n  \"symbols\": [\"BTC-USD\", \"ETH-USD\"]\n}\n```\n\nUnsubscribe from symbols:\n```json\n{\n  \"action\": \"unsubscribe\",\n  \"symbols\": [\"BTC-USD\"]\n}\n```"
+					},
+					"response": []
+				}
+			],
+			"description": "WebSocket endpoints for real-time price streaming"
+		},
+		{
+			"name": "Admin",
+			"item": [
+				{
+					"name": "Update Oracle Configuration",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"symbol\": \"BTC-USD\",\n  \"max_staleness_ms\": 60000,\n  \"max_confidence_bps\": 500,\n  \"max_deviation_bps\": 200,\n  \"sources\": [\n    {\n      \"name\": \"pyth\",\n      \"weight\": 0.6,\n      \"enabled\": true\n    },\n    {\n      \"name\": \"switchboard\",\n      \"weight\": 0.4,\n      \"enabled\": true\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/admin/config",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"admin",
+								"config"
+							]
+						},
+						"description": "Update oracle configuration including staleness thresholds, confidence limits, and source weights"
+					},
+					"response": []
+				},
+				{
+					"name": "Trigger Manual Price Update",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"symbol\": \"BTC-USD\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/v1/admin/refresh",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"v1",
+								"admin",
+								"refresh"
+							]
+						},
+						"description": "Manually trigger price update from oracle sources"
+					},
+					"response": []
+				}
+			],
+			"description": "Admin endpoints for system configuration and management"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		},
+		{
+			"key": "admin_token",
+			"value": "your_admin_token_here",
+			"type": "string"
+		}
+	]
+}

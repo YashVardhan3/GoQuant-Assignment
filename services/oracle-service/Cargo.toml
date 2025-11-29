@@ -1,0 +1,54 @@
+[package]
+name = "oracle-service"
+version = "0.1.0"
+edition = "2021"
+description = "Backend service for oracle price aggregation and distribution"
+
+[[bin]]
+name = "oracle-service"
+path = "src/main.rs"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1.35", features = ["full"] }
+tokio-stream = "0.1"
+
+# Web framework
+axum = { version = "0.7", features = ["ws"] }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Solana (version conflicts with current dependency tree - use mock clients for testing)
+# solana-client = "1.18"
+# solana-sdk = "1.18"
+
+# Database (temporarily disabled to test core aggregation logic)
+# sqlx = { version = "0.7", features = ["postgres", "runtime-tokio-native-tls", "chrono", "migrate"] }
+# redis = { version = "0.24", features = ["tokio-comp", "connection-manager"] }
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# Configuration
+config = "0.13"
+dotenv = "0.15"
+
+# Time
+chrono = { version = "0.4", features = ["serde"] }
+
+# Utils
+uuid = { version = "1.6", features = ["v4", "serde"] }
+futures = "0.3"
+async-trait = "0.1"
+
+[dev-dependencies]
+mockall = "0.12"

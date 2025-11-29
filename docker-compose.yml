@@ -1,0 +1,77 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: oracle-postgres
+    environment:
+      POSTGRES_DB: oracle_db
+      POSTGRES_USER: oracle_user
+      POSTGRES_PASSWORD: oracle_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U oracle_user -d oracle_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - oracle-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: oracle-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - oracle-network
+
+  oracle-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: oracle-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      SOLANA_RPC_URL: ${SOLANA_RPC_URL:-https://api.mainnet-beta.solana.com}
+      SOLANA_WS_URL: ${SOLANA_WS_URL:-wss://api.mainnet-beta.solana.com}
+      DATABASE_URL: postgresql://oracle_user:oracle_password@postgres:5432/oracle_db
+      DATABASE_POOL_SIZE: 10
+      REDIS_URL: redis://redis:6379
+      REDIS_POOL_SIZE: 10
+      SERVICE_HOST: 0.0.0.0
+      SERVICE_PORT: 8080
+      PRICE_UPDATE_INTERVAL_MS: 500
+      MAX_PRICE_STALENESS_SECS: 30
+      MAX_CONFIDENCE_BPS: 100
+      MAX_DEVIATION_BPS: 100
+      MIN_ORACLE_SOURCES: 2
+      RUST_LOG: info
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    networks:
+      - oracle-network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  oracle-network:
+    driver: bridge

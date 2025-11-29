@@ -1,0 +1,23 @@
+# Package Configuration
+[package]
+name = "oracle-workspace"
+version = "0.1.0"
+edition = "2021"
+
+# Configuration YAML for symbol management
+symbols:
+  BTC_USD:
+    pyth_feed_id: "GVXRSBjFk6e6J3NbVPXohDJetcTjaeeuykUpbQF8UoMU"
+    switchboard_aggregator_id: "8SXvChNYFhRq4EZuZvnhjrB3jJRQCv4k3P4W6hesH3Ee"
+  
+  ETH_USD:
+    pyth_feed_id: "JBu1AL4obBcCMqKBBxhpWCNUt136ijcuMZLFvTP7iWdB"
+    switchboard_aggregator_id: "ETAaeeuQBwsh9mC2gCov9WdhJENZuffRMXY7HgjCcSL9"
+  
+  SOL_USD:
+    pyth_feed_id: "H6ARHf6YXhGYeQfUzQNGk6rDNnLBQKrenN712K4AQJEG"
+    switchboard_aggregator_id: "GvDMxPzN1sCj7L26YDK2HnMRXEQmQ2aemov8YBtPS7vR"
+  
+  USDC_USD:
+    pyth_feed_id: "Gnt27xtC473ZT2Mw5u8wZ68Z3gULkSTb5DuxJy7eJotD"
+    switchboard_aggregator_id: "BjUgj6YCnFBZ49wF54ddBVA9qu8TeqkFtkbqmZcee8uW"
